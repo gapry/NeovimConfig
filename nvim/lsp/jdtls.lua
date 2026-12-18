@@ -1,13 +1,4 @@
-local function get_java_home(cmd)
-  local lines = vim.fn.systemlist(cmd)
-  for i = #lines, 1, -1 do
-    local line = vim.trim(lines[i])
-    if line ~= "" then
-      return line
-    end
-  end
-  return ""
-end
+local java_home = vim.fn.readfile(vim.env.HOME .. "/.local/state/coursier/java_home")[1]
 
 return {
   settings = {
@@ -16,7 +7,7 @@ return {
         runtimes = {
           {
             name = "JavaSE-25",
-            path = get_java_home("cs java-home --jvm temurin:1.25.0.2"),
+            path = java_home,
             default = true,
           },
         },
