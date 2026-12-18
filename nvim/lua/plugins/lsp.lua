@@ -83,8 +83,17 @@ return {
         automatic_enable = {
           exclude = {
             "rust_analyzer", -- rust_analyzer is managed by rustaceanvim
+            "jdtls",
           },
         },
+      })
+
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "java",
+        callback = function()
+          vim.lsp.enable("jdtls")
+        end,
+        once = true,
       })
 
       vim.api.nvim_create_autocmd("LspAttach", {
