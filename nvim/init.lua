@@ -55,4 +55,6 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+vim.filetype.add({ extension = { flex = "lex" } })
+
 require("config.lazy")
